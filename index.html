@@ -347,6 +347,40 @@ h1,h2{text-wrap:balance}
   margin:22px 0 0;font-size:13.5px;color:var(--ink3);
   border-left:3px solid var(--mint-l);padding:2px 0 2px 12px;
 }
+
+/* philosophy */
+.philosophy{padding:0 0 4px}
+.phil{
+  margin:0;text-align:center;background:#fff;border:1px solid #BFE7E4;
+  border-radius:var(--radius);padding:40px 30px 34px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.phil::before{
+  content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,var(--mint-l),var(--mint),var(--mint-l));
+}
+.phil-tag{
+  display:inline-block;margin:0;padding:7px 15px;border-radius:999px;
+  background:var(--mint-wash);border:1px solid #BFE7E4;color:var(--mint-d);
+  font-size:12.5px;font-weight:800;letter-spacing:.01em;
+}
+.phil blockquote{margin:22px 0 0;padding:0}
+.phil blockquote p{
+  margin:0 0 12px;font-size:clamp(17px,2.3vw,21px);line-height:1.72;
+  letter-spacing:-.03em;color:var(--ink);font-weight:600;
+}
+.phil blockquote p strong{color:var(--mint-d);font-weight:800}
+.phil blockquote p.sub{margin-bottom:0;font-size:clamp(14.5px,1.8vw,16px);color:var(--ink2);font-weight:500}
+.phil figcaption{margin:20px 0 0;font-size:12.5px;color:var(--ink3);letter-spacing:.01em}
+.phil-rule{width:52px;height:3px;border-radius:2px;background:var(--mint-l);margin:24px auto 0}
+.phil-note{
+  margin:20px auto 0;max-width:720px;font-size:14.5px;line-height:1.78;
+  color:var(--ink2);letter-spacing:-.02em;
+}
+.phil-note strong{color:var(--mint-d);font-weight:800}
+@media (max-width:640px){
+  .phil{padding:30px 20px 26px}
+}
 .callout{
   margin:26px 0 0;background:var(--mint-wash);border:1px solid #BFE7E4;
   border-left:4px solid var(--mint);border-radius:14px;padding:19px 21px;
@@ -516,6 +550,7 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
       </span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
+      <a href="#philosophy">방문간호 철학</a>
       <a href="#summary">센터 소개</a>
       <a href="#services">서비스</a>
       <a href="#compare">방문요양과 차이</a>
@@ -572,6 +607,22 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
           <dd>급여비용의 15% <span>(감경 6~9%, 기초생활수급자 0%)</span></dd>
         </dl>
       </aside>
+    </div>
+  </section>
+
+  <!-- 방문간호 철학 -->
+  <section class="section philosophy" id="philosophy" aria-labelledby="phil-h">
+    <div class="wrap">
+      <figure class="phil" aria-labelledby="phil-h">
+        <p class="phil-tag" id="phil-h">일상생활을 지원하는 지역사회 간호를 향하여</p>
+        <blockquote>
+          <p>“방문간호는 대상자의 일상생활을 관찰하고, 대상자 스스로가 지닌 <strong>생명력과 회복력</strong>이 최대한 발휘될 수 있도록 환경과 여건을 조성하는 간호입니다.”</p>
+          <p class="sub">“이러한 간호가 필요한 사람에게 단절 없이 제공될 수 있도록 지역사회 간호체계를 함께 만들어 나가고자 합니다.”</p>
+        </blockquote>
+        <div class="phil-rule"></div>
+        <figcaption>— 2026 대한간호협회 국제 심포지엄 발제 중에서</figcaption>
+        <p class="phil-note">그래서 더효드림의 방문간호는 주사나 혈압 체크 한 번으로 끝나는 것이 아니라, 수액을 맞거나 급히 입원할 일이 생기지 않도록 <strong>어르신의 삶 전체를 살피는 지속적 상태 관리</strong>를 지향합니다.</p>
+      </figure>
     </div>
   </section>
 
