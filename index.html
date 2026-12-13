@@ -740,7 +740,7 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);background:var(--
 
 /* 히어로 */
 .hero{padding:52px 0 0;background:none}
-.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:end}
+.hero-in{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:end}
 .hero-copy{padding-bottom:126px;min-width:0}
 .eyebrow{
   display:inline-flex;align-items:center;gap:7px;
@@ -846,7 +846,7 @@ main [id],#top{scroll-margin-top:72px}
   .hero h1{font-size:clamp(28px,6.4vw,38px)}
   .hero .lead{font-size:15.5px}
   .hero-figure{margin:4px 0 -1px}
-  .hero-figure img{height:clamp(230px,44vw,320px)}
+  .hero-figure img{width:auto;height:clamp(230px,44vw,320px)}
   .quickbar{margin-top:-44px;margin-bottom:36px}
   .quickcards{grid-template-columns:1fr 1fr;border-radius:18px}
   .qc:nth-child(2n){border-right:0}
@@ -870,7 +870,7 @@ main [id],#top{scroll-margin-top:72px}
   .hero-cta{flex:1 1 auto;padding:13px 12px;font-size:14.5px;gap:7px}
   .hero-cta svg{width:16px;height:16px;flex:0 0 16px}
   .hero-tags li{font-size:11.8px;padding:5px 10px}
-  .hero-figure img{height:clamp(210px,52vw,290px)}
+  .hero-figure img{width:auto;height:clamp(210px,52vw,290px)}
   .quickbar{margin-top:-34px;margin-bottom:30px}
   .quickcards{border-radius:16px}
   .qc{padding:18px 16px 17px}
@@ -888,7 +888,7 @@ main [id],#top{scroll-margin-top:72px}
 .hero{padding:52px 0 110px}
 .hero-copy{padding-bottom:0}
 .hero-figure{margin-bottom:-110px}
-.hero-figure img{height:clamp(340px,42vw,540px)}
+.hero-figure img{width:100%;height:auto;max-width:none}
 .hero-cta.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
 .hero-cta.ghost:hover{background:rgba(255,255,255,.18)}
 
@@ -1042,8 +1042,8 @@ main [id],#top{scroll-margin-top:72px}
 .consult-area .chips{margin:14px 0 0}
 .area-sub{margin:14px 0 0;font-size:13px;color:var(--ink3);line-height:1.65}
 
-.consult-social{display:grid;grid-template-columns:auto repeat(3,1fr);gap:10px;align-items:stretch;margin-top:14px}
-.social-title{margin:0;align-self:center;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink3);white-space:nowrap}
+.consult-social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.social-title{grid-column:1/-1;margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink3);white-space:nowrap}
 .consult-social .chan{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);
@@ -1068,10 +1068,11 @@ main [id],#top{scroll-margin-top:72px}
   .social-title{grid-column:1/-1}
 }
 @media (max-width:900px){
+  .gnb-call{display:none}
   .hero{padding:32px 0 64px}
   .hero-copy{padding-bottom:20px}
   .hero-figure{margin-bottom:-64px}
-  .hero-figure img{height:clamp(230px,44vw,330px)}
+  .hero-figure img{width:auto;height:clamp(230px,44vw,330px)}
   .quickbar{margin-top:-44px}
 }
 @media (max-width:700px){
@@ -1081,7 +1082,7 @@ main [id],#top{scroll-margin-top:72px}
 @media (max-width:560px){
   .hero{padding:26px 0 54px}
   .hero-figure{margin-bottom:-54px}
-  .hero-figure img{height:clamp(210px,52vw,290px)}
+  .hero-figure img{width:auto;height:clamp(210px,52vw,290px)}
   .quickbar{margin-top:-34px}
   .greet{padding:48px 0 20px}
   .greet-photo img{height:260px}
@@ -1277,7 +1278,7 @@ main [id],#top{scroll-margin-top:72px}
           <p>복용 중인 약물 확인, 복약 지도 및 복용 일정 관리</p>
         </article>
         <article class="svc5-card">
-          <div class="svc5-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8.6" y="2.8" width="6.8" height="18.4" rx="3.4" transform="rotate(45 12 12)"/><path d="M9.2 14.8l5.6-5.6"/></svg></div>
+          <div class="svc5-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg></div>
           <h3>욕창·상처 관리</h3>
           <p>욕창 예방과 관리, 상처 치료 및 감염 예방 케어</p>
         </article>
