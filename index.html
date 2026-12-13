@@ -675,96 +675,336 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);background:var(--
   .compare-table tr:last-child{border-bottom:0}
   .cost-table{min-width:0}
 }
+
+/* ===================== 인물형 상단 (2026-12-13 개편) ===================== */
+.topwrap{
+  position:relative;
+  color:#fff;
+  background:
+    radial-gradient(920px 500px at 92% -4%, rgba(10,186,181,.42) 0%, rgba(10,186,181,0) 66%),
+    radial-gradient(720px 540px at -8% 64%, rgba(10,186,181,.20) 0%, rgba(10,186,181,0) 70%),
+    linear-gradient(158deg,#152C39 0%, #1B3D49 40%, #23636A 100%);
+}
+.topwrap a:hover{text-decoration:none}
+
+/* 유틸리티 바 */
+.utilbar{border-bottom:1px solid rgba(255,255,255,.13)}
+.util-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.util-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800}
+.util-brand .mark{
+  width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;box-shadow:0 8px 16px -10px rgba(0,0,0,.8);
+}
+.util-brand img{width:19px;height:17px;object-fit:contain;display:block}
+.util-brand strong{font-size:16px;letter-spacing:-.03em;font-weight:800}
+.util-info{list-style:none;display:flex;align-items:center;margin:0;padding:0}
+.util-info li{display:flex;align-items:center;gap:9px;padding:0 18px;line-height:1.35}
+.util-info li + li{border-left:1px solid rgba(255,255,255,.18)}
+.util-info svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:#7FE0D9;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.util-info b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.util-info b a{color:#fff}
+.util-info em{display:block;margin-top:1px;font-style:normal;font-size:11px;font-weight:600;color:rgba(255,255,255,.62);letter-spacing:0}
+.util-call{
+  display:none;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  background:#0ABAB5;color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+}
+
+/* 내비게이션 */
+.gnb{
+  position:sticky;top:0;z-index:70;
+  background:rgba(17,36,46,.86);
+  backdrop-filter:saturate(150%) blur(12px);
+  -webkit-backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.gnb-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px}
+.gnb nav{min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.gnb nav::-webkit-scrollbar{display:none}
+.gnb ul{list-style:none;display:flex;align-items:center;gap:2px;margin:0;padding:0}
+.gnb a{
+  position:relative;display:block;padding:8px 13px;border-radius:9px;
+  color:rgba(255,255,255,.78);font-size:14.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;
+}
+.gnb a:hover{color:#fff;background:rgba(255,255,255,.09)}
+.gnb a.on{color:#fff}
+.gnb a.on::after{
+  content:"";position:absolute;left:13px;right:13px;bottom:0;height:2px;border-radius:2px;background:var(--mint);
+}
+.gnb-call{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);
+  color:#fff;font-weight:800;font-size:13.5px;white-space:nowrap;
+}
+.gnb-call:hover{background:rgba(255,255,255,.24)}
+.gnb-call svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+
+/* 히어로 */
+.hero{padding:52px 0 0;background:none}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:end}
+.hero-copy{padding-bottom:126px;min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#D5F4F1;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);
+  padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px);
+}
+.hero h1{
+  margin:18px 0 0;font-size:clamp(29px,3.9vw,44px);line-height:1.14;
+  letter-spacing:-.055em;font-weight:800;color:#fff;
+}
+.hero h1 span{display:block;font-size:.74em;font-weight:700;letter-spacing:-.045em;color:rgba(255,255,255,.93)}
+.hero h1 strong{display:block;font-size:1.14em;font-weight:800;letter-spacing:-.06em;color:#fff}
+.hero .lead{margin:16px 0 0;font-size:16px;line-height:1.72;color:rgba(255,255,255,.85);max-width:29em;letter-spacing:-.01em}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 22px;border-radius:13px;font-weight:800;font-size:15.5px;letter-spacing:-.02em;
+  transition:transform .16s ease,background .16s ease;
+}
+.hero-cta svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hero-cta:hover{transform:translateY(-1px)}
+.hero-cta.kakao{background:#FEE500;color:#2C2420;box-shadow:0 18px 30px -20px rgba(0,0,0,.75)}
+.hero-cta.kakao:hover{background:#F3D900}
+.hero-cta.call{background:#0ABAB5;color:#fff;box-shadow:0 18px 30px -18px rgba(10,186,181,.95)}
+.hero-cta.call:hover{background:#09A8A3}
+
+.hero-quick{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+.quick{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:11px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);
+  color:#fff;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;
+  letter-spacing:-.02em;transition:background .15s ease;
+}
+.quick:hover{background:rgba(255,255,255,.23)}
+.quick b{font-weight:800}
+.quick svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#8FE3DC;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quick.copied{background:rgba(10,186,181,.4);border-color:rgba(10,186,181,.8)}
+.hero-note{margin:11px 0 0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.7);letter-spacing:-.01em}
+.hero-note strong{color:#8FE3DC;font-weight:800}
+.hero-tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0}
+.hero-tags li{
+  font-size:12.5px;font-weight:600;color:rgba(255,255,255,.86);
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;padding:6px 12px;
+}
+.hero-tags li::before{content:"✓";color:#7FE0D9;font-weight:800;margin-right:5px}
+.hero-doc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:13px;font-weight:700}
+.hero-doc a{color:#9DEAE4;text-decoration:underline;text-underline-offset:3px}
+
+/* 인물 이미지 */
+.hero-figure{
+  margin:0;align-self:end;display:flex;align-items:flex-end;justify-content:center;
+  position:relative;z-index:1;
+}
+.hero-figure img{
+  display:block;width:auto;max-width:none;height:clamp(320px,37vw,470px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,.45) 95%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,.45) 95%,rgba(0,0,0,0) 100%);
+  filter:drop-shadow(0 20px 34px rgba(4,30,30,.4));
+}
+
+/* 겹치는 4단 퀵 카드 */
+.quickbar{position:relative;z-index:6;margin:-96px 0 44px}
+.quickcards{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#0ABAB5 0%,#059B97 100%);
+  box-shadow:0 30px 56px -36px rgba(4,50,48,.8);
+}
+.qc{
+  display:flex;flex-direction:column;padding:24px 22px 22px;color:#fff;
+  border-right:1px solid rgba(255,255,255,.2);transition:background .18s ease;
+}
+.qc:last-child{border-right:0}
+.qc:hover{background:rgba(255,255,255,.13)}
+.qc-ic{
+  width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.95);
+  display:grid;place-items:center;color:#059B97;margin-bottom:15px;
+  box-shadow:0 8px 16px -10px rgba(0,0,0,.45);
+}
+.qc-ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qc strong{font-size:16.5px;font-weight:800;letter-spacing:-.03em}
+.qc p{margin:6px 0 0;font-size:13px;line-height:1.55;color:rgba(255,255,255,.9)}
+.qc-btn{
+  margin-top:15px;align-self:flex-start;padding:8px 14px;border-radius:8px;
+  background:#fff;color:#05807C;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+}
+.qc:hover .qc-btn{background:#F2FFFE}
+
+/* 센터 정보 카드(본문으로 이동) */
+.fact-card{margin:28px 0 0}
+.fact-card dl{grid-template-columns:84px 1fr 84px 1fr;gap:13px 18px;font-size:14.5px}
+
+main [id],#top{scroll-margin-top:72px}
+
+@media (max-width:900px){
+  .util-info{display:none}
+  .util-call{display:inline-flex}
+  .hero{padding:32px 0 0}
+  .hero-in{grid-template-columns:1fr;gap:0}
+  .hero-copy{padding-bottom:22px}
+  .hero h1{font-size:clamp(28px,6.4vw,38px)}
+  .hero .lead{font-size:15.5px}
+  .hero-figure{margin:4px 0 -1px}
+  .hero-figure img{height:clamp(230px,44vw,320px)}
+  .quickbar{margin-top:-44px;margin-bottom:36px}
+  .quickcards{grid-template-columns:1fr 1fr;border-radius:18px}
+  .qc:nth-child(2n){border-right:0}
+  .qc:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.2)}
+  .gnb a{font-size:13.5px;padding:8px 11px}
+  .gnb-call{display:none}
+  .fact-card dl{grid-template-columns:80px 1fr}
+}
+@media (max-width:560px){
+  .util-in{min-height:54px;gap:10px}
+  .util-brand strong{font-size:14.5px}
+  .util-brand .mark{width:26px;height:26px;flex:0 0 26px}
+  .util-brand img{width:16px;height:15px}
+  .util-call{font-size:12.5px;padding:7px 12px}
+  .gnb-in{min-height:52px}
+  .gnb ul{gap:0}
+  .gnb a{font-size:13px;padding:7px 9px}
+  .hero{padding:26px 0 0}
+  .hero h1{letter-spacing:-.05em}
+  .hero-btns{flex-direction:row;gap:8px;margin-top:22px}
+  .hero-cta{flex:1 1 auto;padding:13px 12px;font-size:14.5px;gap:7px}
+  .hero-cta svg{width:16px;height:16px;flex:0 0 16px}
+  .hero-tags li{font-size:11.8px;padding:5px 10px}
+  .hero-figure img{height:clamp(210px,52vw,290px)}
+  .quickbar{margin-top:-34px;margin-bottom:30px}
+  .quickcards{border-radius:16px}
+  .qc{padding:18px 16px 17px}
+  .qc-ic{width:38px;height:38px;margin-bottom:11px}
+  .qc-ic svg{width:19px;height:19px}
+  .qc strong{font-size:15px}
+  .qc p{font-size:12px}
+  .qc-btn{margin-top:12px;padding:7px 11px;font-size:11.5px}
+  .fact-card dl{grid-template-columns:78px 1fr;font-size:14px}
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="#top">
-      <span class="brand-mark"><img src="logo.png" alt="더효드림방문간호센터 로고" width="40" height="36"></span>
-      <span>
+<header class="topwrap" id="top">
+  <div class="utilbar">
+    <div class="wrap util-in">
+      <a class="util-brand" href="#top">
+        <span class="mark"><img src="logo.png" alt="더효드림방문간호센터 로고" width="19" height="17"></span>
         <strong>더효드림방문간호센터</strong>
-        <small>방문요양을 병설하지 않는 단독 방문간호 전문 기관</small>
-      </span>
-    </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#philosophy">방문간호 철학</a>
-      <a href="#director">센터장</a>
-      <a href="#services">서비스</a>
-      <a href="#compare">방문요양과 차이</a>
-      <a href="#cost">비용</a>
-      <a href="#process">이용 절차</a>
-      <a href="#faq">자주 묻는 질문</a>
-    </nav>
-    <a class="head-call" href="tel:+8224264860">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg>
-      02-426-4860
-    </a>
+      </a>
+      <ul class="util-info">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.3 2"/></svg>
+          <span><b>월-토 09:00~18:00</b><em>상담시간 · 24시간 상담 가능</em></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.2h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 5.4a2 2 0 0 1 2-2.2z"/></svg>
+          <span><b><a href="tel:+8224264860">02-426-4860</a></b><em>전화상담 · 24시간</em></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><b>서울 강동구 올림픽로 814</b><em>오시는 길 · 5층 501호</em></span>
+        </li>
+      </ul>
+      <a class="util-call" href="tel:+8224264860">전화 상담</a>
+    </div>
   </div>
-</header>
 
-<main id="main">
+  <div class="gnb">
+    <div class="wrap gnb-in">
+      <nav aria-label="주요 메뉴">
+        <ul>
+          <li><a class="on" href="#top">처음</a></li>
+          <li><a href="#summary">센터소개</a></li>
+          <li><a href="#services">서비스안내</a></li>
+          <li><a href="#process">이용안내</a></li>
+          <li><a href="#grade">장기요양보험</a></li>
+          <li><a href="#contact">상담신청</a></li>
+          <li><a href="https://pickle-dashboard-thehyodream.vercel.app/portfolio.html" target="_blank" rel="noopener">안내자료</a></li>
+        </ul>
+      </nav>
+      <a class="gnb-call" href="tel:+8224264860">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.2h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 5.4a2 2 0 0 1 2-2.2z"/></svg>
+        02-426-4860
+      </a>
+    </div>
+  </div>
 
-  <!-- HERO -->
-  <section class="hero" id="top" aria-labelledby="hero-h">
+  <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero-in">
-      <div>
+      <div class="hero-copy">
         <p class="eyebrow">서울 강동·송파 · 경기 하남 · 용인 기흥 · 화성 동탄·병점</p>
-        <h1 id="hero-h">어르신 댁에서<br>이어지는 <span class="hl">방문간호</span></h1>
-        <p class="lead">콧줄·소변줄 교체와 욕창 드레싱, 투약 관리부터 파킨슨·뇌졸중·편마비·연하곤란·치매 인지재활간호까지. 간호사가 직접 댁으로 찾아가 지속적이고 전체적인 건강관리를 기본으로 방문간호를 제공합니다. 방문요양이나 주간보호시설을 이용 중이셔도 기존 센터는 옮기지 않고 방문간호만 함께 병행할 수 있습니다. <strong>아직 장기요양등급이 없으셔도 등급 신청부터 무료로 상담·대행해 드립니다.</strong></p>
+        <h1 id="hero-h"><span>집으로 찾아가는</span><strong>방문간호</strong></h1>
+        <p class="lead">종합병원 20년 경력 간호사가 댁으로 찾아가 혈압·혈당부터 상처·튜브·재활까지 꼼꼼히 살핍니다.</p>
         <div class="hero-btns">
-          <a class="btn primary" href="tel:+8224264860">전화 상담 02-426-4860</a>
-          <a class="btn ghost" href="#contact">무료 방문출장상담</a>
+          <a class="hero-cta kakao" href="sms:010-3170-4860" aria-label="카카오톡·문자 상담 010-3170-4860">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c-4.3 0-7.8 2.6-7.8 5.9 0 2 1.4 3.8 3.5 4.9l-.7 2.7 3.1-2c.6.1 1.2.2 1.9.2 4.3 0 7.8-2.6 7.8-5.8S16.3 4.2 12 4.2z"/></svg>
+            카톡·문자 상담
+          </a>
+          <a class="hero-cta call" href="tel:+8224264860">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.2h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 5.4a2 2 0 0 1 2-2.2z"/></svg>
+            전화 상담 신청
+          </a>
         </div>
         <div class="hero-quick">
-          <a class="quick" href="sms:010-3170-4860" aria-label="문자 상담 010-3170-4860"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9.5L4 20V5.5z"/><path d="M8 10h8M8 13.2h5"/></svg>문자 상담 <b>010-3170-4860</b></a>
+          <a class="quick" href="sms:010-3170-4860" aria-label="문자 상담 010-3170-4860"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9.5L4 20V5.5z"/><path d="M8 10h8M8 13.2h5"/></svg>문자 <b>010-3170-4860</b></a>
           <button class="quick" type="button" data-copy="thehyodream_nurse" aria-label="카카오톡 ID thehyodream_nurse 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c-4.3 0-7.8 2.6-7.8 5.9 0 2 1.4 3.8 3.5 4.9l-.7 2.7 3.1-2c.6.1 1.2.2 1.9.2 4.3 0 7.8-2.6 7.8-5.8S16.3 4.2 12 4.2z"/><path d="M9.2 9.6v2M12 9.6v2M14.8 9.6v2"/></svg><span class="copy-label" aria-live="polite">카카오톡 ID 복사</span></button>
         </div>
-        <p class="hero-note">전화가 부담스러우시면 <strong>문자</strong>나 <strong>카카오톡</strong>으로 편하게 물어보세요. 카카오톡 ID <strong class="hero-note-id">thehyodream_nurse</strong></p>
+        <p class="hero-note">카카오톡 ID <strong class="hero-note-id">thehyodream_nurse</strong> · 전화가 부담스러우시면 문자로 편하게 물어보세요.</p>
+        <ul class="hero-tags">
+          <li>단독 방문간호 전문</li>
+          <li>기존 센터 그대로 병행</li>
+          <li>치매 첫 60일 4회 무료</li>
+          <li>등급 신청 무료 상담·대행</li>
+          <li>무료 방문출장상담</li>
+        </ul>
         <div class="hero-doc">
           <a href="https://pickle-dashboard-thehyodream.vercel.app/portfolio.html" target="_blank" rel="noopener">상담 안내서 모바일로 보기</a>
-          <a href="https://pickle-dashboard-thehyodream.vercel.app/forms/consult-portfolio.pdf" target="_blank" rel="noopener">인쇄용 PDF 내려받기 (A4 18쪽)</a>
+          <a href="https://pickle-dashboard-thehyodream.vercel.app/forms/consult-portfolio.pdf" target="_blank" rel="noopener">인쇄용 PDF (A4 18쪽)</a>
         </div>
-        <ul class="hero-tags">
-          <li>단독 방문간호 전문 기관</li>
-          <li>투약 관리 · 재활간호</li>
-          <li>기존 센터 그대로 병행</li>
-          <li>전화 상담 24시간 · 무료 방문출장상담</li>
-          <li>문자·카톡 상담 가능</li>
-          <li>치매 첫 60일 방문간호 4회 무료</li>
-          <li>장기요양등급 신청 무료 상담·대행</li>
-        </ul>
       </div>
 
-      <aside class="fact-card" aria-labelledby="fact-h">
-        <h2 id="fact-h">한눈에 보는 센터 정보</h2>
-        <dl>
-          <dt>기관명</dt>
-          <dd>더효드림방문간호센터</dd>
-          <dt>센터장</dt>
-          <dd>이경림 간호사 <span>(종합병원 중환자실·내과·신경외과 20년 · 치매전문교육 수료)</span></dd>
-          <dt>주소</dt>
-          <dd>서울특별시 강동구 올림픽로 814, 5층 501호 <span>(우편번호 05251)</span></dd>
-          <dt>전화</dt>
-          <dd><a href="tel:+8224264860">02-426-4860</a></dd>
-          <dt>문자·카톡</dt>
-          <dd>문자 <a href="sms:010-3170-4860">010-3170-4860</a> <span>(카카오톡 ID thehyodream_nurse · <a href="https://talk.naver.com/w0q7q7g" target="_blank" rel="noopener">네이버 톡톡</a>)</span></dd>
-          <dt>운영시간</dt>
-          <dd>월~토 09:00~18:00 <span>(일요일 휴무, 전화 상담 24시간)</span></dd>
-          <dt>상담 안내</dt>
-          <dd>전화 24시간 · 문자·카톡 상담 · 무료 방문출장상담 <span>(장기요양등급 신청 무료 상담·대행)</span></dd>
-          <dt>서비스 지역</dt>
-          <dd>서울 강동·송파, 경기 하남·용인(기흥)·화성(동탄·병점) <span>(인근 지역 상담 가능)</span></dd>
-          <dt>본인부담</dt>
-          <dd>급여비용의 15% <span>(감경 9%·6%, 기초·의료급여 0%)</span></dd>
-          <dt>치매 무료</dt>
-          <dd>첫 60일 월 2회·모두 4회 <span>(본인부담 0원)</span></dd>
-        </dl>
-      </aside>
+      <figure class="hero-figure">
+        <img src="hero-nurse.png" alt="네이비 간호복을 입은 더효드림방문간호센터 간호사" width="760" height="950">
+      </figure>
     </div>
   </section>
+</header>
+
+<div class="quickbar">
+  <div class="wrap">
+    <div class="quickcards">
+      <a class="qc" href="#services">
+        <span class="qc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2S3.8 15 3.8 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.2 2.7c0 5.7-8.2 10.9-8.2 10.9z"/></svg></span>
+        <strong>간호 서비스</strong>
+        <p>처치·투약·재활·치매인지 안내</p>
+        <span class="qc-btn">서비스 보기</span>
+      </a>
+      <a class="qc" href="#process">
+        <span class="qc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.4h8.2l3.3 3.3v13.9H6.5z"/><path d="M9.4 9.6h6.2M9.4 13h6.2M9.4 16.4h3.8"/></svg></span>
+        <strong>방문간호지시서</strong>
+        <p>병행이용·발급 절차 안내</p>
+        <span class="qc-btn">절차 보기</span>
+      </a>
+      <a class="qc" href="#cost">
+        <span class="qc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.8" y="6.4" width="18.4" height="11.6" rx="2.4"/><path d="M2.8 10.4h18.4"/><circle cx="17.4" cy="14.2" r="1.1"/></svg></span>
+        <strong>비용 안내</strong>
+        <p>장기요양 수가·본인부담금 15%</p>
+        <span class="qc-btn">금액 보기</span>
+      </a>
+      <a class="qc" href="#contact">
+        <span class="qc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.4 3.2h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 5.4a2 2 0 0 1 2-2.2z"/></svg></span>
+        <strong>상담 신청</strong>
+        <p>02-426-4860 · 문자·카톡 연결</p>
+        <span class="qc-btn">신청하기</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
 
   <!-- 방문간호 철학 -->
   <section class="section philosophy" id="philosophy" aria-labelledby="phil-h">
@@ -789,6 +1029,33 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);background:var(--
         <p class="sec-eyebrow">SUMMARY</p>
         <h2 class="sec-title" id="summary-h">더효드림방문간호센터는 어떤 곳인가요?</h2>
         <p class="sec-desc">서울 강동구에서 방문간호만 전문으로 하는 장기요양기관입니다. 보호자분들이 가장 먼저 확인하시는 내용만 모았습니다.</p>
+      </div>
+      <div class="fact-wrap">
+        <aside class="fact-card" aria-labelledby="fact-h">
+                <h2 id="fact-h">한눈에 보는 센터 정보</h2>
+                <dl>
+                  <dt>기관명</dt>
+                  <dd>더효드림방문간호센터</dd>
+                  <dt>센터장</dt>
+                  <dd>이경림 간호사 <span>(종합병원 중환자실·내과·신경외과 20년 · 치매전문교육 수료)</span></dd>
+                  <dt>주소</dt>
+                  <dd>서울특별시 강동구 올림픽로 814, 5층 501호 <span>(우편번호 05251)</span></dd>
+                  <dt>전화</dt>
+                  <dd><a href="tel:+8224264860">02-426-4860</a></dd>
+                  <dt>문자·카톡</dt>
+                  <dd>문자 <a href="sms:010-3170-4860">010-3170-4860</a> <span>(카카오톡 ID thehyodream_nurse · <a href="https://talk.naver.com/w0q7q7g" target="_blank" rel="noopener">네이버 톡톡</a>)</span></dd>
+                  <dt>운영시간</dt>
+                  <dd>월~토 09:00~18:00 <span>(일요일 휴무, 전화 상담 24시간)</span></dd>
+                  <dt>상담 안내</dt>
+                  <dd>전화 24시간 · 문자·카톡 상담 · 무료 방문출장상담 <span>(장기요양등급 신청 무료 상담·대행)</span></dd>
+                  <dt>서비스 지역</dt>
+                  <dd>서울 강동·송파, 경기 하남·용인(기흥)·화성(동탄·병점) <span>(인근 지역 상담 가능)</span></dd>
+                  <dt>본인부담</dt>
+                  <dd>급여비용의 15% <span>(감경 9%·6%, 기초·의료급여 0%)</span></dd>
+                  <dt>치매 무료</dt>
+                  <dd>첫 60일 월 2회·모두 4회 <span>(본인부담 0원)</span></dd>
+                </dl>
+              </aside>
       </div>
 
       <ul class="facts">
@@ -1613,7 +1880,7 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);background:var(--
     <div class="copy">
       장기요양기관 · 단독 방문간호 전문<br>
       © 2026 더효드림방문간호센터. All rights reserved.<br>
-      최종 업데이트 2026년 12월 11일
+      최종 업데이트 2026년 12월 13일
     </div>
   </div>
 </footer>
