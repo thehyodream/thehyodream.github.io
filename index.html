@@ -1206,7 +1206,8 @@ main [id],#top{scroll-margin-top:72px}
 
 .rh-method{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
 .rm-card{
-  position:relative;background:#fff;border:1px solid #BFE7E4;border-radius:20px;
+  position:relative;display:flex;flex-direction:column;
+  background:#fff;border:1px solid #BFE7E4;border-radius:20px;
   padding:28px 26px 26px;box-shadow:0 22px 44px -36px rgba(9,90,88,.55);
 }
 .rm-card::before{
@@ -1220,6 +1221,7 @@ main [id],#top{scroll-margin-top:72px}
 .rm-card h3{margin:0;font-size:19px;line-height:1.46;letter-spacing:-.035em}
 .rm-card p{margin:12px 0 0;font-size:13.8px;line-height:1.76;color:var(--ink2)}
 .rm-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0}
+.rm-card .rm-tags{margin-top:auto;padding-top:18px}
 .rm-tags li{
   font-size:12px;font-weight:700;color:var(--mint-d);background:#F2FBFA;
   border:1px solid #D5EDEA;border-radius:8px;padding:5px 9px;letter-spacing:-.01em;
